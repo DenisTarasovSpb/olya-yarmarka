@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Оля — что выставляем на Ярмарку Мастеров</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --card-soft: #F4EFE7;
+      --text: #1F1C18;
+      --muted: #6B635B;
+      --border: #E6DEC8;
+      --border-soft: #EDE7DC;
+      --accent: #8C3B2B;
+      --accent-soft: #FDF3EF;
+      --ok: #157347;
+      --ok-bg: #EAF6EF;
+      --ok-border: #A3D9B8;
+      --warn: #B45309;
+      --warn-bg: #FEF6E7;
+      --warn-border: #F5CE85;
+      --stop: #991B1B;
+      --stop-bg: #FDEEEE;
+      --stop-border: #F3B7B7;
+      --shadow: 0 2px 10px rgba(31, 28, 24, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #151311;
+      --card: #201D1A;
+      --card-soft: #2A2521;
+      --text: #F5EFE8;
+      --muted: #B0A69B;
+      --border: #3A332D;
+      --border-soft: #2E2924;
+      --accent: #E07A66;
+      --accent-soft: #2E1F1C;
+      --ok: #34D399;
+      --ok-bg: #132A20;
+      --ok-border: #21573E;
+      --warn: #FBBF24;
+      --warn-bg: #2C2110;
+      --warn-border: #634717;
+      --stop: #F87171;
+      --stop-bg: #2D1616;
+      --stop-border: #612626;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.42;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 118px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .alert-main {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .alert-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .alert-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .alert-text + .alert-text {
+      margin-top: 7px;
+    }
+
+    /* 3 KPI tiles */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 9px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-num {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .kpi-num.ok { color: var(--ok); }
+    .kpi-num.warn { color: var(--warn); }
+    .kpi-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+
+    /* Comfort SLA bar */
+    .sla-box {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .sla-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .sla-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sla-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sla-btn.active {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    /* Quick nav pills */
+    .quick-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Section header */
+    .sec {
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sec h2 {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.25;
+    }
+    .sec-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Product card */
+    .p-card {
+      background: var(--card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .p-card.st-yes { border-color: var(--ok-border); }
+    .p-card.st-test { border-color: var(--warn-border); }
+    .p-card.st-no { border-color: var(--stop-border); opacity: 0.92; }
+
+    .p-top {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+    .p-img {
+      width: 88px;
+      height: 106px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--card-soft);
+      border: 1px solid var(--border-soft);
+      cursor: zoom-in;
+    }
+    .p-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .p-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .b-hit { background: var(--accent-soft); color: var(--accent); }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-stop { background: var(--stop-bg); color: var(--stop); }
+
+    .p-title {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.24;
+    }
+    .p-why {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .p-tech {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card-soft);
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    /* Compare thumbnails for Squirrel */
+    .dual-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 9px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 11px;
+      padding: 8px;
+    }
+    .dual-col {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+    .dual-col img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      cursor: zoom-in;
+    }
+
+    /* Price & lead row */
+    .p-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .price-ctl {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .price-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .price-val {
+      font-size: 15px;
+      font-weight: 800;
+      min-width: 66px;
+      text-align: center;
+    }
+    .lead-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 3 Action buttons */
+    .decisions {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .d-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .d-btn.yes.active {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    .d-btn.test.active {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #FFFFFF;
+    }
+    .d-btn.no.active {
+      background: var(--stop);
+      border-color: var(--stop);
+      color: #FFFFFF;
+    }
+
+    .note-toggle {
+      margin-top: 7px;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .note-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    /* Consumables section */
+    .supply-box {
+      background: var(--card);
+      border: 2px solid var(--warn-border);
+      border-radius: 18px;
+      padding: 14px 13px;
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+    .supply-banner {
+      background: var(--warn-bg);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 13.5px;
+      margin-bottom: 11px;
+    }
+    .sup-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--bg);
+    }
+    .sup-item.checked {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+    }
+    .sup-chk {
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      accent-color: #B45309;
+      flex-shrink: 0;
+    }
+    .sup-title {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .sup-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.32;
+    }
+    .free-textarea {
+      width: 100%;
+      min-height: 68px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    details.preview-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+    details.preview-box summary {
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    pre.msg-preview {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 12.5px;
+      margin: 8px 0 0;
+      color: var(--text);
+      background: var(--card-soft);
+      padding: 10px;
+      border-radius: 9px;
+    }
+
+    /* Sticky bottom bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--card);
+      border-top: 1.5px solid var(--border);
+      padding: 9px 12px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.1);
+    }
+    .sticky-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .sticky-summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .sticky-btns {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .send-tg-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--ok);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      text-align: center;
+    }
+    .copy-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px 13px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    /* Lightbox */
+    .lb {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lb.open { display: flex; }
+    .lb img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 14px;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #FFFFFF;
+      color: #111111;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand-tag">ЯРМАРКА МАСТЕРОВ · СОГЛАСОВАНИЕ С ОЛЕЙ</span>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Тема</button>
+    </div>
+
+    <h1>Оля, выбери, что выставляем в магазин</h1>
+
+    <div class="alert-main">
+      <div class="alert-title">🔥 Главное: Кот учёный и пара Козочек сейчас НЕ на витрине!</div>
+      <p class="alert-text">
+        Они стояли как «Готовый товар (1 шт.)» — когда их купили, магазин убрал их с витрины. А у нас оплачено <b>15 мест</b>.
+      </p>
+      <p class="alert-text">
+        <b>Предложение:</b> вернуть проданные хиты со статусом <b>«На заказ»</b> и добавить только крепкие модели, где не ломаются поддержки. Все тексты и настройки мы загрузим сами — просто нажми <b>«Да, выкладывай»</b> или <b>«Нет»</b> и отметь внизу, <b>какие расходники докупить</b>.
+      </p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-num ok" id="kpiYes">13 из 15</div>
+        <div class="kpi-lbl">Одобрено выкладывать</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num warn" id="kpiTest">2</div>
+        <div class="kpi-lbl">Сначала пробная печать</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num warn" id="kpiSup">4 поз.</div>
+        <div class="kpi-lbl">Докупить расходников</div>
+      </div>
+    </div>
+
+    <div class="sla-box">
+      <div class="sla-title">⏱ Какой срок «На заказ» ставим на 1 фигурку, чтобы работать спокойно?</div>
+      <div class="sla-opts" id="slaOpts">
+        <button type="button" class="sla-btn active" data-days="3">3 дня</button>
+        <button type="button" class="sla-btn" data-days="4">4 дня</button>
+        <button type="button" class="sla-btn" data-days="5">5 дней</button>
+      </div>
+    </div>
+
+    <nav class="quick-nav">
+      <a class="nav-pill" href="#sec-hits">🔥 Хиты (5)</a>
+      <a class="nav-pill" href="#sec-ny">🎄 Котики НГ (3)</a>
+      <a class="nav-pill" href="#sec-holidays">💝 Праздники до 8.03 (7)</a>
+      <a class="nav-pill" href="#sec-stop">⛔ В стопе (3)</a>
+      <a class="nav-pill" href="#sec-supplies">📦 Расходники</a>
+    </nav>
+
+    <div id="cardsRoot"></div>
+
+    <!-- РАСХОДНИКИ -->
+    <section class="supply-box" id="sec-supplies">
+      <h2 style="margin:0 0 6px;font-size:18px;">📦 Что обязательно докупить сейчас</h2>
+      <div class="supply-banner">
+        На <b>15–20 заказов</b> уйдёт около <b>1,6–2 кг пластика PLA</b> (с учётом поддержек), плюс лак, фурнитура и коробки. Если чего-то мало дома — отметь галочкой, сразу закажем:
+      </div>
+      <div id="suppliesRoot"></div>
+
+      <label style="display:block;font-size:13px;font-weight:700;margin-top:10px;">
+        ✍️ Что ещё заканчивается или важно учесть (марка пластика, цвета, размер коробок):
+      </label>
+      <textarea id="extraNote" class="free-textarea" placeholder="Например: нужен белый матовый PLA Bambu/eSUN 2 катушки, тонкая кисть №0 и коробочки 12×12 см..."></textarea>
+    </section>
+
+    <details class="preview-box">
+      <summary>Посмотреть текст ответа, который уйдёт Денису</summary>
+      <pre class="msg-preview" id="msgPreview"></pre>
+    </details>
+  </div>
+
+  <!-- Нижняя панель отправки -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-summary" id="stickySummary">Выкладываем: 13 · На тест: 2 · Закупить: 4 поз.</div>
+      <div class="sticky-btns">
+        <a id="tgSendBtn" class="send-tg-btn" href="https://t.me/DenisTarasovSpb">📲 Отправить Денису в Telegram</a>
+        <button id="copyBtn" class="copy-btn" type="button">📋 Копия</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Увеличение фото по нажатию -->
+  <div class="lb" id="lb">
+    <button class="lb-close" id="lbClose" type="button">✕ Закрыть</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        id: "sec-hits",
+        title: "1. Вернуть проданные хиты и готовые модели",
+        sub: "Все 5 моделей ты уже печатала на Bambu A1 — поддержки снимаются без поломок.",
+        items: [
+          {
+            id: "01",
+            title: "Кот учёный с книгой (10 см)",
+            badge: "🔥 Продан → сейчас НЕ выставлен!",
+            badgeCls: "b-hit",
+            why: "Ушёл с витрины после покупки. Возвращаем «На заказ»: крепкий пенёк, ничего не ломается. Берут и на ёлку, и учителю / книголюбу.",
+            tech: "Печать 4 ч 44 мин · 66 г PLA",
+            img: "img/01-kot-ucheniy.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "yes"
+          },
+          {
+            id: "02",
+            title: "Пара «Звезда и бубенец» (2 фигурки по 10 см)",
+            badge: "🔥 Продана за 5 000 ₽ → НЕ выставлена!",
+            badgeCls: "b-hit",
+            why: "Главный хит на высокий чек — тоже пропал с витрины после продажи. Возвращаем «На заказ».",
+            tech: "Печать 7 ч 32 мин · 117 г PLA",
+            img: "img/02-para-zvezda-bubenec.jpg",
+            price: 5500,
+            leadMode: "pair",
+            status: "yes"
+          },
+          {
+            id: "03",
+            title: "Козочка в кокошнике с петушком (8 см)",
+            badge: "✅ Уже расписана и в наличии!",
+            badgeCls: "b-ok",
+            why: "Напечатана и расписана тобой 13 декабря, 13 живых фото готовы. Ставим «В наличии» (как купят — переведём «На заказ»).",
+            tech: "Печать 2 ч 15 мин · 20 г PLA",
+            img: "img/03-kozochka-kokoshnik.jpg",
+            price: 2900,
+            leadMode: "stock_then_base",
+            status: "yes"
+          },
+          {
+            id: "04",
+            title: "Козлёнок с бубенцом отдельно (10 см)",
+            badge: "✅ Проверен в печати",
+            badgeCls: "b-ok",
+            why: "Для тех, кто ищет одну игрушку в подарок. Сидячая крепкая форма, живые фото готовы.",
+            tech: "Печать ~3 ч 45 мин · 58 г PLA",
+            img: "img/04-kozlenok-bubenec.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "yes"
+          },
+          {
+            id: "05",
+            title: "Барашек со звездой отдельно (10 см)",
+            badge: "✨ Ещё не выставлен отдельно",
+            badgeCls: "b-hit",
+            why: "Готовый файл на 1 фигурку и живые фото уже есть. Отлично пойдёт и на Новый год, и к Рождеству 7 января.",
+            tech: "Печать 3 ч 28 мин · 53 г PLA",
+            img: "img/05-barashek-zvezda.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "yes"
+          }
+        ]
+      },
+      {
+        id: "sec-ny",
+        title: "2. Новогодние котики (уже печатались)",
+        sub: "Крепкие монолитные формы без тонких лапок — можно смело брать под заказ.",
+        items: [
+          {
+            id: "06",
+            title: "Рыжий котик в подарочном пакете (8 или 10 см)",
+            badge: "✅ Печатали в 10 см",
+            badgeCls: "b-ok",
+            why: "Плоское дно пакета (и стоит на столе, и висит на ёлке), ни одной хрупкой детали.",
+            tech: "В 8 см: 1 ч 55 мин · 28 г PLA",
+            img: "img/06-kotik-v-pakete.jpg",
+            price: 2700,
+            leadMode: "base",
+            status: "yes"
+          },
+          {
+            id: "07",
+            title: "Котик-ёлочка со звездой (8 или 10 см)",
+            badge: "✅ Печатали в 10 см",
+            badgeCls: "b-ok",
+            why: "Цельный конус ёлочки — самая прочная форма для печати без риска сломать опоры.",
+            tech: "В 8 см: 2 ч 46 мин · 28 г PLA",
+            img: "img/07-kotik-elochka.jpg",
+            price: 2700,
+            leadMode: "base",
+            status: "yes"
+          },
+          {
+            id: "08",
+            title: "Подарочный набор «Два новогодних котика»",
+            badge: "🎁 Пара = выше чек",
+            badgeCls: "b-ok",
+            why: "Оба проверенных котика в одной подарочной коробке для семейного подарка.",
+            tech: "Печать ~4 ч 40 мин · 56 г PLA",
+            img: "img/08-nabor-dva-kotika.jpg",
+            price: 4900,
+            leadMode: "pair",
+            status: "yes"
+          }
+        ]
+      },
+      {
+        id: "sec-holidays",
+        title: "3. День рождения, 14.02, 23.02, 8 Марта и Свадьба",
+        sub: "Занимаем все 15 оплаченных мест: те же крепкие формы в праздничной росписи + 2 позиции после теста.",
+        items: [
+          {
+            id: "09",
+            title: "Именной «Котик с подарком» на День рождения",
+            badge: "🎂 Круглый год · та же крепкая модель",
+            badgeCls: "b-ok",
+            why: "Тот же котик в пакете (стоит на столе), а на пакетике кистью пишем имя или дату; окрас можно под кота именинника.",
+            tech: "Печать 1 ч 55 мин · 28 г PLA",
+            img: "img/06-kotik-v-pakete.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "yes"
+          },
+          {
+            id: "10",
+            title: "Парные фигурки «Ты моя звезда» (14 февраля / Свадьба)",
+            badge: "💝 Та же проверенная пара",
+            badgeCls: "b-ok",
+            why: "Те же Барашек и Козлёнок, но в нежной свадебно-жемчужной росписи + инициалы пары на звезде.",
+            tech: "Печать 7 ч 32 мин · 117 г PLA",
+            img: "img/10-para-svadba-14fev.jpg",
+            price: 5900,
+            leadMode: "pair",
+            status: "yes"
+          },
+          {
+            id: "11",
+            title: "«Весенняя козочка» к 8 Марта (маме, подруге)",
+            badge: "🌷 Та же крепкая козочка 8 см",
+            badgeCls: "b-ok",
+            why: "Проверенная форма Козочки в кокошнике, но в нежной весенней цветочной палитре вместо зимней.",
+            tech: "Печать 2 ч 15 мин · 20 г PLA",
+            img: "img/03-kozochka-kokoshnik.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "yes"
+          },
+          {
+            id: "12",
+            title: "Белочка с золотым орешком (Пушкин, 8 см)",
+            badge: "⚠️ Нужен 1 тест + сверить подставку",
+            badgeCls: "b-warn",
+            why: "Модель крепкая, НО на цветном эскизе было бревно, а в реальном печатном файле — круглая подставка, и кончики ушек ещё не проверяли.",
+            tech: "Печать ~3 ч 00 мин · 51 г PLA",
+            img: "img/12-belochka-card.jpg",
+            dualImgs: [
+              { src: "img/12-belochka-painted.jpg", cap: "На эскизе: бревно" },
+              { src: "img/12-belochka-card.jpg", cap: "В 3D-файле: круглый низ" }
+            ],
+            price: 2900,
+            leadMode: "base",
+            status: "test"
+          },
+          {
+            id: "13",
+            title: "Держатель джойстика PS5 / телефона «Медведь в ушанке»",
+            badge: "🎮 К 23 февраля · нужен образец",
+            badgeCls: "b-warn",
+            why: "Твой компактный эскиз без тонких лап. Выставляем только когда соберём 3D и напечатаем пробный образец (либо со сроком 7 дней).",
+            tech: "Срок с запасом: 7 дней",
+            img: "img/13-medved-ps5.jpg",
+            price: 4200,
+            leadMode: "fixed7",
+            status: "test"
+          },
+          {
+            id: "14",
+            title: "Свадебная пара / фигурка «по образу» по фото",
+            badge: "💍 Свадьба / Юбилей · 10–14 дней",
+            badgeCls: "b-ok",
+            why: "Строго по твоему правилу: НЕ обещаем портретного сходства — делаем тёплую стилизацию «по образу» (платье, костюм, причёска, букет).",
+            tech: "Срок 10–14 дней · высокий чек",
+            img: "img/14-po-obrazu-para.jpg",
+            price: 15900,
+            leadMode: "fixed14",
+            status: "yes"
+          },
+          {
+            id: "15",
+            title: "Корпоративные подарки на заказ (от 10 шт.)",
+            badge: "🏢 К 23.02 и 8.03 · 7–14 дней",
+            badgeCls: "b-ok",
+            why: "Небольшие тиражи только из наших проверенных прочных фигурок или настольных сувениров в подарочных коробках.",
+            tech: "Цена за партию 10 шт. · 7–14 дней",
+            img: "img/15-korporativ-grifon.jpg",
+            price: 14900,
+            leadMode: "fixed14",
+            status: "yes"
+          }
+        ]
+      },
+      {
+        id: "sec-stop",
+        title: "4. ⛔ Специально НЕ выставляем сейчас",
+        sub: "Здесь были проблемы со снятием поддержек и тонкими деталями — бережём твоё время и репутацию до доработки.",
+        items: [
+          {
+            id: "Q1",
+            title: "Козочка в сарафане с чашечкой и баранками (90 мм)",
+            badge: "⛔ Хрупкие щиколотки и баранки",
+            badgeCls: "b-stop",
+            why: "Тонкие ножки под юбкой (<2,5 мм), ушки и висящие баранки ломаются при отрыве опор. Сначала утолщим в 3D и проверим.",
+            tech: "В карантине до усиления",
+            img: "img/q1-kozochka-baranki.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "no"
+          },
+          {
+            id: "Q2",
+            title: "Козочка-фигуристка на коньках (90 мм)",
+            badge: "⛔ Тонкие коньки и щиколотки",
+            badgeCls: "b-stop",
+            why: "Высокий риск поломки лезвий коньков при снятии древовидных поддержек. Не выставляем до усиления.",
+            tech: "В карантине до усиления",
+            img: "img/q2-kozochka-konki.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "no"
+          },
+          {
+            id: "Q3",
+            title: "Зайка в цилиндре / Мишка со спицами / Ангел",
+            badge: "⛔ Нужен тест ушка / тонкие спицы",
+            badgeCls: "b-stop",
+            why: "У Зайки висит левое ушко (нужна проба 2 ч), у Мишки тонкие спицы колеса, у Ангела тонкие перемычки у крыльев.",
+            tech: "Не ставим без проверки на A1",
+            img: "img/q3-zaika-cilindr.jpg",
+            price: 2900,
+            leadMode: "base",
+            status: "no"
+          }
+        ]
+      }
+    ];
+
+    const SUPPLIES = [
+      {
+        id: "pla",
+        title: "Филамент PLA Matte 1,75 мм (белый / молочный / слоновая кость)",
+        desc: "Минимум 2–3 свежие катушки по 1 кг про запас, чтобы не встать посреди заказов в декабре.",
+        checked: true
+      },
+      {
+        id: "giftbox",
+        title: "Подарочные коробочки (под 1 шт. и под пару) + бумага тишью",
+        desc: "Запас хотя бы на 15 одиночных и 10 парных фигурок — упаковка держит нашу цену.",
+        checked: true
+      },
+      {
+        id: "shipbox",
+        title: "Транспортные коробки и пупырчатая плёнка (СДЭК / Почта)",
+        desc: "Жёсткий внешний короб + пупырка, чтобы в дороге не отбили рожки и ушки.",
+        checked: true
+      },
+      {
+        id: "paints",
+        title: "Грунт, ходовой акрил, перламутр, золото и тонкие кисти (№00, №0, №1)",
+        desc: "Белый, молочный, алый, изумрудный, золотой металлик + свежие тонкие кисти.",
+        checked: true
+      },
+      {
+        id: "varnish",
+        title: "Защитный акриловый лак (без резкого запаха), поталь и клей для страз",
+        desc: "Сатиновый/матовый и глянцевый лак, клей-гель для фурнитуры и страз.",
+        checked: false
+      },
+      {
+        id: "ribbons",
+        title: "Золотистые ленты, колечки/штифты для подвеса, подвески и стразы",
+        desc: "Снежинки, звёздочки, полумесяцы, мелкие стразы и шнуры.",
+        checked: false
+      },
+      {
+        id: "printer",
+        title: "Для принтера A1: запасное сопло 0,4 мм + спирт/салфетки для стола",
+        desc: "Чтобы деталь не отрывало от пластины и всегда было резервное сопло.",
+        checked: false
+      }
+    ];
+
+    const STORAGE_KEY = "olya_ym_approval_v2";
+    let state = {
+      baseDays: 3,
+      items: {},
+      openNotes: {},
+      supplies: {},
+      extraNote: ""
+    };
+
+    SECTIONS.forEach(sec => sec.items.forEach(it => {
+      state.items[it.id] = { status: it.status, price: it.price, note: "" };
+    }));
+    SUPPLIES.forEach(s => { state.supplies[s.id] = s.checked; });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && saved.items) {
+        if (saved.baseDays) state.baseDays = saved.baseDays;
+        Object.keys(saved.items).forEach(k => {
+          if (state.items[k]) state.items[k] = { ...state.items[k], ...saved.items[k] };
+        });
+        if (saved.supplies) Object.assign(state.supplies, saved.supplies);
+        if (typeof saved.extraNote === "string") state.extraNote = saved.extraNote;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function fmtRub(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    }
+
+    function leadLabel(leadMode) {
+      const d = state.baseDays;
+      if (leadMode === "stock_then_base") return `В наличии (далее ${d} дн.)`;
+      if (leadMode === "pair") return `На заказ ${d}–${d + 1} дн.`;
+      if (leadMode === "fixed7") return "На заказ 7 дней";
+      if (leadMode === "fixed14") return "На заказ 7–14 дней";
+      return `На заказ ${d} ${d === 5 ? "дней" : "дня"}`;
+    }
+
+    function buildMessage() {
+      const yesList = [];
+      const testList = [];
+      const noList = [];
+
+      SECTIONS.forEach(sec => sec.items.forEach(it => {
+        const st = state.items[it.id];
+        const notePart = st.note && st.note.trim() ? ` (${st.note.trim()})` : "";
+        const line = `• ${it.title} — ${fmtRub(st.price)}, ${leadLabel(it.leadMode)}${notePart}`;
+        if (st.status === "yes") yesList.push(line);
+        else if (st.status === "test") testList.push(`• ${it.title}${notePart}`);
+        else noList.push(`• ${it.title}${notePart}`);
+      }));
+
+      const supList = SUPPLIES
+        .filter(s => state.supplies[s.id])
+        .map(s => `• ${s.title}`);
+
+      const lines = [
+        `Денис, посмотрела витрину Ярмарки Мастеров!`,
+        `Комфортный базовый срок на 1 фигурку: ${state.baseDays} ${state.baseDays === 5 ? "дней" : "дня"}.`,
+        ``,
+        `✅ ВЫКЛАДЫВАЕМ (${yesList.length}):`,
+        ...(yesList.length ? yesList : ["• Пока ничего не выбрано"]),
+      ];
+
+      if (testList.length) {
+        lines.push(``, `🧪 СНАЧАЛА ПРОБНАЯ ПЕЧАТЬ (${testList.length}):`, ...testList);
+      }
+      if (noList.length) {
+        lines.push(``, `⛔ ПОКА НЕ СТАВИМ (${noList.length}):`, ...noList);
+      }
+
+      lines.push(``, `📦 НУЖНО ДОЗАКАЗАТЬ ИЗ РАСХОДНИКОВ (${supList.length}):`);
+      if (supList.length) lines.push(...supList);
+      else lines.push("• Пока всё есть дома");
+
+      if (state.extraNote && state.extraNote.trim()) {
+        lines.push(``, `✍️ Дополнительно от меня: ${state.extraNote.trim()}`);
+      }
+      return lines.join("\n");
+    }
+
+    function updateSummaryUI() {
+      let yesCount = 0, testCount = 0;
+      Object.values(state.items).forEach(v => {
+        if (v.status === "yes") yesCount++;
+        else if (v.status === "test") testCount++;
+      });
+      const supCount = SUPPLIES.filter(s => state.supplies[s.id]).length;
+
+      document.getElementById("kpiYes").textContent = `${yesCount} из 15`;
+      document.getElementById("kpiTest").textContent = `${testCount}`;
+      document.getElementById("kpiSup").textContent = `${supCount} поз.`;
+      document.getElementById("stickySummary").textContent =
+        `Выкладываем: ${yesCount} · На тест: ${testCount} · Закупить: ${supCount} поз.`;
+
+      document.querySelectorAll("#slaOpts .sla-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.days) === state.baseDays);
+      });
+
+      const msg = buildMessage();
+      document.getElementById("msgPreview").textContent = msg;
+      document.getElementById("tgSendBtn").href =
+        "https://t.me/DenisTarasovSpb?text=" + encodeURIComponent(msg);
+    }
+
+    function renderCards() {
+      const root = document.getElementById("cardsRoot");
+      root.innerHTML = SECTIONS.map(sec => `
+        <section class="sec" id="${sec.id}">
+          <div class="sec-head"><h2>${sec.title}</h2></div>
+          <p class="sec-sub">${sec.sub}</p>
+          <div style="margin-top:10px;">
+            ${sec.items.map(it => {
+              const st = state.items[it.id];
+              const noteOpen = state.openNotes[it.id] || (st.note && st.note.length > 0);
+              return `
+                <article class="p-card st-${st.status}" data-card="${it.id}">
+                  <div class="p-top">
+                    <img class="p-img" src="${it.img}" alt="${it.title}" loading="lazy" data-zoom="${it.img}">
+                    <div class="p-body">
+                      <span class="p-badge ${it.badgeCls}">${it.badge}</span>
+                      <h3 class="p-title">${it.title}</h3>
+                      <p class="p-why">${it.why}</p>
+                      <span class="p-tech">${it.tech}</span>
+                    </div>
+                  </div>
+                  ${it.dualImgs ? `
+                    <div class="dual-imgs">
+                      ${it.dualImgs.map(d => `
+                        <div class="dual-col">
+                          <img src="${d.src}" alt="${d.cap}" loading="lazy" data-zoom="${d.src}">
+                          <div>${d.cap}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                  <div class="p-meta">
+                    <div class="price-ctl">
+                      <span class="price-lbl">Цена:</span>
+                      <button type="button" class="step-btn" data-pstep="-200" data-id="${it.id}">−</button>
+                      <span class="price-val" id="price-${it.id}">${fmtRub(st.price)}</span>
+                      <button type="button" class="step-btn" data-pstep="200" data-id="${it.id}">+</button>
+                    </div>
+                    <span class="lead-tag" id="lead-${it.id}">${leadLabel(it.leadMode)}</span>
+                  </div>
+                  <div class="decisions">
+                    <button type="button" class="d-btn yes ${st.status === "yes" ? "active" : ""}" data-dec="yes" data-id="${it.id}">✅ Да, выкладывай</button>
+                    <button type="button" class="d-btn test ${st.status === "test" ? "active" : ""}" data-dec="test" data-id="${it.id}">🧪 Сначала тест</button>
+                    <button type="button" class="d-btn no ${st.status === "no" ? "active" : ""}" data-dec="no" data-id="${it.id}">⛔ Нет</button>
+                  </div>
+                  <button type="button" class="note-toggle" data-note-toggle="${it.id}">
+                    ${noteOpen ? "Скрыть комментарий" : "💬 Добавить пометку к этой фигурке"}
+                  </button>
+                  ${noteOpen ? `
+                    <input type="text" class="note-input" data-note-input="${it.id}"
+                      value="${st.note.replace(/"/g, "&quot;")}"
+                      placeholder="Например: давай цену 2 500 ₽ или только в размере 8 см">
+                  ` : ""}
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function renderSupplies() {
+      const root = document.getElementById("suppliesRoot");
+      root.innerHTML = SUPPLIES.map(s => {
+        const chk = !!state.supplies[s.id];
+        return `
+          <label class="sup-item ${chk ? "checked" : ""}" data-sup-wrap="${s.id}">
+            <input type="checkbox" class="sup-chk" data-sup="${s.id}" ${chk ? "checked" : ""}>
+            <div>
+              <div class="sup-title">${s.title}</div>
+              <div class="sup-desc">${s.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+      document.getElementById("extraNote").value = state.extraNote || "";
+    }
+
+    document.addEventListener("click", e => {
+      const slaBtn = e.target.closest("[data-days]");
+      if (slaBtn) {
+        state.baseDays = Number(slaBtn.dataset.days);
+        saveState();
+        SECTIONS.forEach(sec => sec.items.forEach(it => {
+          const el = document.getElementById("lead-" + it.id);
+          if (el) el.textContent = leadLabel(it.leadMode);
+        }));
+        updateSummaryUI();
+        return;
+      }
+
+      const decBtn = e.target.closest("[data-dec]");
+      if (decBtn) {
+        const id = decBtn.dataset.id;
+        state.items[id].status = decBtn.dataset.dec;
+        saveState();
+        renderCards();
+        updateSummaryUI();
+        return;
+      }
+
+      const stepBtn = e.target.closest("[data-pstep]");
+      if (stepBtn) {
+        const id = stepBtn.dataset.id;
+        const delta = Number(stepBtn.dataset.pstep);
+        state.items[id].price = Math.max(500, state.items[id].price + delta);
+        saveState();
+        document.getElementById("price-" + id).textContent = fmtRub(state.items[id].price);
+        updateSummaryUI();
+        return;
+      }
+
+      const noteTog = e.target.closest("[data-note-toggle]");
+      if (noteTog) {
+        const id = noteTog.dataset.noteToggle;
+        state.openNotes[id] = !state.openNotes[id];
+        renderCards();
+        return;
+      }
+
+      const zm = e.target.closest("[data-zoom]");
+      if (zm) {
+        document.getElementById("lbImg").src = zm.dataset.zoom;
+        document.getElementById("lb").classList.add("open");
+        return;
+      }
+    });
+
+    document.addEventListener("input", e => {
+      if (e.target.matches("[data-note-input]")) {
+        const id = e.target.dataset.noteInput;
+        state.items[id].note = e.target.value;
+        saveState();
+        updateSummaryUI();
+      } else if (e.target.id === "extraNote") {
+        state.extraNote = e.target.value;
+        saveState();
+        updateSummaryUI();
+      }
+    });
+
+    document.addEventListener("change", e => {
+      if (e.target.matches("[data-sup]")) {
+        const id = e.target.dataset.sup;
+        state.supplies[id] = e.target.checked;
+        const wrap = document.querySelector(`[data-sup-wrap="${id}"]`);
+        if (wrap) wrap.classList.toggle("checked", e.target.checked);
+        saveState();
+        updateSummaryUI();
+      }
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText(buildMessage());
+        btn.textContent = "✅ Скопировано";
+        setTimeout(() => { btn.textContent = "📋 Копия"; }, 2000);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = buildMessage();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        btn.textContent = "✅ Скопировано";
+        setTimeout(() => { btn.textContent = "📋 Копия"; }, 2000);
+      }
+    });
+
+    document.getElementById("lbClose").addEventListener("click", () => {
+      document.getElementById("lb").classList.remove("open");
+    });
+    document.getElementById("lb").addEventListener("click", e => {
+      if (e.target.id === "lb") e.currentTarget.classList.remove("open");
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "🌙 Тема" : "☀️ Тема";
+    });
+
+    renderCards();
+    renderSupplies();
+    updateSummaryUI();
+  </script>
+</body>
+</html>
